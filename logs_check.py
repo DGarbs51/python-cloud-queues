@@ -44,7 +44,7 @@ SETTLE_SECONDS = 20  # Cloud's log API lags a few seconds behind
 
 def cloud(*args: str):
     for attempt in range(6):
-        out = subprocess.run(["cpx", "laravel/cloud-cli", *args, "--json", "-n"], capture_output=True, text=True, timeout=120)
+        out = subprocess.run(["cloud", *args, "--json", "-n"], capture_output=True, text=True, timeout=120)
         if not out.returncode:
             return json.loads(out.stdout)
         if "Too Many Attempts" not in out.stdout + out.stderr:

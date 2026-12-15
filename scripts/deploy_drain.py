@@ -36,7 +36,7 @@ BROWSER = {"User-Agent": "Mozilla/5.0"}  # Cloudflare's browser integrity check 
 def cloud(*args: str):
     """The first JSON value the CLI prints (deploy prints two), retrying on the API's 120/min rate limit."""
     for attempt in range(6):
-        out = subprocess.run(["cpx", "laravel/cloud-cli", *args, "--json", "-n"], capture_output=True, text=True, timeout=180)
+        out = subprocess.run(["cloud", *args, "--json", "-n"], capture_output=True, text=True, timeout=180)
         if not out.returncode:
             return json.JSONDecoder().raw_decode(out.stdout.strip())[0]
         if "Too Many Attempts" not in out.stdout + out.stderr:

@@ -22,7 +22,7 @@ FINISHED = ("deployment.succeeded", "deployment.failed", "build.failed", "deploy
 
 def cloud(*args: str):
     for attempt in range(6):
-        out = subprocess.run(["cpx", "laravel/cloud-cli", *args, "--json", "-n"], capture_output=True, text=True)
+        out = subprocess.run(["cloud", *args, "--json", "-n"], capture_output=True, text=True)
         if not out.returncode:
             return json.loads(out.stdout)
         time.sleep(15 * (attempt + 1))  # mostly "Too Many Attempts": the CLI is rate limited per account

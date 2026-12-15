@@ -46,7 +46,7 @@ It merges `origin/main` into each branch in a scratch worktree and pushes. On a 
 except for the branch's own `.python-version` or `.web-server`; anything it can't resolve stops the run.
 Then it waits until every environment's latest deployment is at its branch head and finished, and exits
 non-zero if any deploy failed or is still running after 30 minutes. You need the
-[Cloud CLI](https://cloud.laravel.com/docs/cli) (`cpx laravel/cloud-cli`), logged in.
+[Cloud CLI](https://cloud.laravel.com/docs/cli) (`npm install -g @laravel/cloud-cli`), logged in. Use the Laravel Cloud MCP first, then the CLI, then the Cloud API.
 
 Every environment uses the same settings, so results compare across versions:
 

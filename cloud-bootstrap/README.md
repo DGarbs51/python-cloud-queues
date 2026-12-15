@@ -14,7 +14,7 @@ locally.
 How it is installed: the base image copies both files into the system site-packages. Here, every
 environment's **build command** copies them into the user site-packages, where Cloud installs this
 app's dependencies (`/var/www/.local/lib/python3.X/site-packages`). Python runs `.pth` files from
-there at startup, so the hook loads in every interpreter (web, queue workers, `cpx cloud command:run`). The `if` makes it a no-op on branches without this folder, so it can stay set
+there at startup, so the hook loads in every interpreter (web, queue workers, `cloud command:run`). The `if` makes it a no-op on branches without this folder, so it can stay set
 before and after this folder exists:
 
 ```sh
